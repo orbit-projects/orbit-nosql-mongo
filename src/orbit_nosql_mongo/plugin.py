@@ -84,7 +84,7 @@ class MongoPlugin(Plugin):
         """Ping the configured MongoDB endpoint and close its temporary async client."""
         async with self._managed_database():
             pass
-        return ControlResult("MongoDB is reachable.")
+        return ControlResult(summary="MongoDB is reachable.")
 
 
 __all__ = ["MONGO_DATABASE_KEY", "MongoPlugin"]
