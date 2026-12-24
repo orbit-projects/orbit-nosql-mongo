@@ -6,9 +6,10 @@ Core plugin that owns the async client through the application container. Core, 
 `orbit-nosql` do not depend on PyMongo.
 
 ```bash
-python -m pip install orbit-data orbit-nosql orbit-nosql-mongo
-# Add this extra when using the optional Core lifecycle plugin:
-python -m pip install 'orbit-nosql-mongo[core]'
+# Run from the Orbit workspace root after checking out these sibling repositories.
+python -m pip install -e ./orbit-data -e ./orbit-nosql -e ./orbit-nosql-mongo
+# Add Core and the optional extra when using the lifecycle plugin:
+python -m pip install -e ./orbit-core -e ./orbit-data -e ./orbit-nosql -e './orbit-nosql-mongo[core]'
 ```
 
 ## Application lifecycle
