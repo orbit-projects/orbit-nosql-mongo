@@ -1,6 +1,7 @@
 # Orbit NoSQL Mongo: development
 
-This package declares support for `>=3.11,<3.15` in `pyproject.toml`. That declaration is distinct from evidence that hosted CI ran.
+The package metadata supports Python 3.11 through 3.14. Check hosted CI separately for the status
+of automated runs.
 
 Use the checks for each language manifest present in this repository:
 
@@ -16,13 +17,13 @@ python -m pip install --upgrade 'setuptools>=84.1.0'
 python -m pip_audit --skip-editable --progress-spinner off
 ```
 
-Optional SDKs and live-service tests are described by the package README. Do not run an opt-in live test against a shared or production service unless its own documentation explicitly supports that use.
+The live service test uses `ORBIT_MONGO_URI` and must target a disposable MongoDB deployment. Do not
+point it at a shared or production database.
 
 ## Contribution expectations
 
-The unit suite uses injected clients for deterministic query, retry, and lifecycle cases. The
-opt-in MongoDB service test requires `ORBIT_MONGO_URI`; client-boundary tests do not establish server
-behavior. Use hosted workflow results for CI status and record the MongoDB version and deployment
+The unit suite uses injected clients for deterministic query, retry, and lifecycle cases. Those
+client-boundary tests do not establish server behavior. Record the MongoDB version and deployment
 configuration when reporting a provider-backed check.
 
 Add focused regression coverage for behavior changes. Update the README and relevant guide when a contract, configuration option, security property, lifecycle rule, or operational assumption changes. Report the exact versions and services exercised; local checks do not imply hosted CI or release validation.

@@ -5,12 +5,9 @@
 Core plugin that owns the async client through the application container. Core, `orbit-data`, and
 `orbit-nosql` do not depend on PyMongo.
 
-```bash
-# Run from the Orbit workspace root after checking out these sibling repositories.
-python -m pip install -e ./orbit-data -e ./orbit-nosql -e ./orbit-nosql-mongo
-# Add Core and the optional extra when using the lifecycle plugin:
-python -m pip install -e ./orbit-core -e ./orbit-data -e ./orbit-nosql -e './orbit-nosql-mongo[core]'
-```
+Install this adapter with the optional `core` extra only when using its application lifecycle
+plugin; direct repository use does not need that extra. Resolve its declared Orbit dependencies from
+the same supported package source.
 
 ## Application lifecycle
 
@@ -78,7 +75,10 @@ transactions, authentication, TLS, failover, or production topology.
 
 ## Documentation
 
-The package-specific guides cover [architecture](docs/architecture/overview.md), [operations and security](docs/operations/README.md), and [development](docs/development/README.md), with [security guidance](docs/security/overview.md). The [documentation index](docs/README.md) links to the full package overview and project policies.
+Read the [architecture](docs/architecture/overview.md),
+[operations and security](docs/operations/README.md), and
+[development](docs/development/README.md) guides. The [security guide](docs/security/overview.md)
+covers deployment controls. The [documentation index](docs/README.md) links to project policies.
 
 See the [changelog](CHANGELOG.md) for notable user-facing changes.
 
