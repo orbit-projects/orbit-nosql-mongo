@@ -51,18 +51,10 @@ Each repository method is one MongoDB operation. This adapter does not implement
 `orbit_data.UnitOfWork` or multi-document transactions. Mongo transactions require a supported
 replica-set or sharded deployment and a future explicit session contract.
 
-## Source layout
+## Provider verification
 
-- `src/orbit_nosql_mongo/config.py` validates URI, database, selection timeout, and client pool size.
-- `src/orbit_nosql_mongo/plugin.py` registers the lazy Core-owned resource.
-- `src/orbit_nosql_mongo/database.py` owns the client and creates typed repositories.
-- `src/orbit_nosql_mongo/repository.py` maps Pydantic models to bounded Mongo CRUD operations.
-- `tests/test_mongo.py` checks repository semantics and lifecycle with fakes.
-- `tests/test_mongo_integration.py` provides an opt-in service test; it is not a substitute for
-  replica-set, TLS, failover, or deployment validation.
-
-## Declared runtime dependencies
-
-The package's base dependencies are `orbit-data`, `orbit-nosql`, and `pymongo`. The `core` extra
-adds `orbit-core` for lifecycle integration. Test and lint tools are development dependencies, not
-runtime dependencies.
+Unit cases exercise query mapping, error translation, and resource lifecycle at the driver
+boundary. The opt-in MongoDB integration test covers ping, CRUD, bounded listing, and Core-owned
+cleanup against a disposable server. It does not establish replica-set transaction, TLS, failover,
+or production deployment behavior. Check those properties against the target MongoDB version and
+topology before relying on them.
